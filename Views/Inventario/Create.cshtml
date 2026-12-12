@@ -1,0 +1,11 @@
+@model MiPulperiaDeBarrio.Models.InventoryCreateViewModel
+@{ ViewData["Title"] = "Ingresar inventario"; }
+<h1>Ingreso de inventario</h1>
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="SucursalId" class="form-label">Sucursal</label><select asp-for="SucursalId" class="form-select" asp-items="@(new SelectList((IEnumerable<Sucursal>)ViewBag.Sucursales, "SucursalId", "Nombre"))"></select></div>
+    <div class="mb-3"><label asp-for="ProductoId" class="form-label">Producto</label><select asp-for="ProductoId" class="form-select" asp-items="@(new SelectList((IEnumerable<Producto>)ViewBag.Productos, "ProductoId", "Nombre"))"></select></div>
+    <div class="mb-3"><label asp-for="Cantidad" class="form-label"></label><input asp-for="Cantidad" class="form-control" /></div>
+    @Html.AntiForgeryToken()
+    <button class="btn btn-primary" type="submit">Registrar</button>
+</form>

@@ -1,0 +1,8 @@
+﻿@model IReadOnlyCollection<MiPulperiaDeBarrio.Models.Cliente>
+@{ ViewData["Title"] = "Buscar clientes"; }
+<h1>Clientes</h1>
+<form method="get" class="row g-2 mb-3"><div class="col-auto"><input name="q" value="@ViewBag.Query" class="form-control" placeholder="Nombre aproximado" /></div><div class="col-auto"><button class="btn btn-primary">Buscar</button></div></form>
+<table class="table"><thead><tr><th>Nombre</th><th>Correo</th><th></th></tr></thead><tbody>
+@foreach (var client in Model) { <tr><td>@client.Nombre @client.Apellidos</td><td>@client.Correo</td><td><a asp-action="ClienteDetalle" asp-route-id="@client.ClienteId">Ver reservas</a></td></tr> }
+</tbody></table>
+

@@ -1,0 +1,13 @@
+@model MiPulperiaDeBarrio.Models.Sucursal
+@{
+    ViewData["Title"] = "Nueva sucursal";
+}
+<h1>Nueva sucursal</h1>
+<form asp-action="Create" method="post" class="form-panel">
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary">Guardar sucursal</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

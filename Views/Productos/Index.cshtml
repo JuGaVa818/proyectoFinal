@@ -1,0 +1,52 @@
+﻿@model IReadOnlyList<MiPulperiaDeBarrio.Models.Producto>
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1>Productos</h1>
+        <p class="text-muted mb-0">Administre productos y sus atributos especÃ­ficos en JSON.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Nuevo producto</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>CÃ³digo</th>
+                <th>Producto</th>
+                <th>CategorÃ­a</th>
+                <th>Precio</th>
+                <th>Reserva mÃ¡xima</th>
+                <th>Estado</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var producto in Model)
+        {
+            <tr class="@(producto.Activo ? "" : "text-muted")">
+                <td>@producto.Codigo</td>
+                <td>@producto.Nombre</td>
+                <td>@producto.Categoria</td>
+                <td>@producto.Precio.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-CR"))</td>
+                <td>@producto.MaxReservaUnidades unidades / @producto.MaxReservaHoras horas</td>
+                <td>@(producto.Activo ? "Activo" : "Inactivo")</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Edit" asp-route-id="@producto.ProductoId" class="btn btn-sm btn-outline-primary">Editar</a>
+                    <form asp-action="CambiarEstado" asp-route-id="@producto.ProductoId" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-secondary confirm-action"
+                                data-confirm="Â¿Desea @(producto.Activo ? "desactivar" : "activar") este producto?">
+                            @(producto.Activo ? "Desactivar" : "Activar")
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+

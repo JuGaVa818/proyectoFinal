@@ -1,0 +1,9 @@
+﻿@model IReadOnlyCollection<MiPulperiaDeBarrio.Models.Reserva>
+@{ var client = (MiPulperiaDeBarrio.Models.Cliente)ViewBag.Cliente; ViewData["Title"] = "Reservas del cliente"; }
+<h1>Reservas de @client.Nombre @client.Apellidos</h1>
+<table class="table"><thead><tr><th>Codigo</th><th>Sucursal</th><th>Producto</th><th>Cantidad</th><th>Resultado</th><th>Fecha</th></tr></thead><tbody>
+@foreach (var reservation in Model)
+{
+    <tr><td>@reservation.Codigo</td><td>@reservation.Sucursal?.Nombre</td><td>@reservation.Producto?.Nombre</td><td>@reservation.Cantidad</td><td>@reservation.Estado</td><td>@reservation.CreadoEn.LocalDateTime</td></tr>
+}
+</tbody></table>

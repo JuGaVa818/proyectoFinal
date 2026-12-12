@@ -1,0 +1,30 @@
+@model MiPulperiaDeBarrio.Models.Producto
+@{
+    ViewData["Title"] = "Nuevo producto";
+}
+<h1>Nuevo producto</h1>
+<form asp-action="Create" method="post" class="form-panel product-form">
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary">Guardar producto</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(".product-form").on("submit", function (event) {
+            const value = $("#Atributos").val();
+            try {
+                if (typeof value !== "string" || Array.isArray(JSON.parse(value)) ||
+                    JSON.parse(value) === null || typeof JSON.parse(value) !== "object") {
+                    throw new Error("Los atributos deben ser un objeto JSON.");
+                }
+            } catch {
+                event.preventDefault();
+                $("#atributos-json-error").text("Ingrese un objeto JSON válido.");
+            }
+        });
+        $("#Atributos").on("input", function () {
+            $("#atributos-json-error").text("");
+        });
+    </script>
+}

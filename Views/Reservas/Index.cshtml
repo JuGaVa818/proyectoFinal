@@ -1,0 +1,11 @@
+﻿@model IReadOnlyCollection<MiPulperiaDeBarrio.Models.Reserva>
+@{ ViewData["Title"] = "Reservas"; }
+<div class="d-flex justify-content-between align-items-center mb-3"><h1>Reservas</h1><div><a asp-action="Create" class="btn btn-primary">Nueva reserva</a><form asp-action="Expirar" method="post" class="d-inline">@Html.AntiForgeryToken()<button class="btn btn-warning">Cancelar vencidas</button></form></div></div>
+<table class="table table-striped"><thead><tr><th>Codigo</th><th>Cliente</th><th>Sucursal</th><th>Producto</th><th>Cantidad</th><th>Estado</th><th>Vence</th><th></th></tr></thead><tbody>
+@foreach (var reserva in Model)
+{
+    <tr><td>@reserva.Codigo</td><td>@reserva.Cliente?.Nombre @reserva.Cliente?.Apellidos</td><td>@reserva.Sucursal?.Nombre</td><td>@reserva.Producto?.Nombre</td><td>@reserva.Cantidad</td><td>@reserva.Estado</td><td>@reserva.VenceEn.LocalDateTime</td><td>
+    @if (reserva.Estado == "RESERVADO") { <form asp-action="Comprar" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@reserva.ReservaId" /><input type="hidden" name="sucursalId" value="@reserva.SucursalId" /><button class="btn btn-sm btn-success">Comprar</button></form> }
+    </td></tr>
+}
+</tbody></table>

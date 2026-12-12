@@ -1,0 +1,46 @@
+@model IReadOnlyList<MiPulperiaDeBarrio.Models.Cliente>
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1>Clientes</h1>
+        <p class="text-muted mb-0">Administre la información de los clientes.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Nuevo cliente</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Estado</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var cliente in Model)
+        {
+            <tr class="@(cliente.Activo ? "" : "text-muted")">
+                <td>@cliente.Nombre @cliente.Apellidos</td>
+                <td>@cliente.Correo</td>
+                <td>@cliente.Telefono</td>
+                <td>@(cliente.Activo ? "Activo" : "Inactivo")</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Edit" asp-route-id="@cliente.ClienteId" class="btn btn-sm btn-outline-primary">Editar</a>
+                    <form asp-action="CambiarEstado" asp-route-id="@cliente.ClienteId" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-secondary confirm-action"
+                                data-confirm="¿Desea @(cliente.Activo ? "desactivar" : "activar") este cliente?">
+                            @(cliente.Activo ? "Desactivar" : "Activar")
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

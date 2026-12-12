@@ -1,0 +1,12 @@
+@model IReadOnlyCollection<MiPulperiaDeBarrio.Models.ProductBranchViewModel>
+@{ ViewData["Title"] = "Consultar productos"; }
+<h1>Productos por sucursal</h1>
+<form method="get" class="row g-2 mb-3"><div class="col-auto"><input name="q" value="@ViewBag.Query" class="form-control" placeholder="Nombre del producto" /></div><div class="col-auto"><button class="btn btn-primary">Buscar</button></div></form>
+<table class="table"><thead><tr><th>Producto</th><th>Sucursal</th><th>Disponible</th><th>Reservada</th><th>Estado</th></tr></thead><tbody>
+@foreach (var row in Model)
+{
+    <tr data-agency-id="@row.SucursalId" class="@(row.CircuitBreakerOpen ? "text-secondary agency-disabled" : null)"><td>@row.Producto</td><td>@row.Sucursal</td>
+    @if (row.CircuitBreakerOpen) { <td colspan="3" class="agency-status">Agency temporarily unavailable. Our system is optimizing connection. Retrying soon.</td> }
+    else { <td data-stock-value>@row.Disponible</td><td data-stock-value>@row.Reservada</td><td class="agency-status">Conectada</td> }</tr>
+}
+</tbody></table>

@@ -1,0 +1,12 @@
+﻿@model IReadOnlyCollection<MiPulperiaDeBarrio.Models.Sucursal>
+@{ ViewData["Title"] = "Sucursales"; var circuits = (Dictionary<int,bool>)ViewBag.Circuits; }
+<h1>Sucursales</h1>
+<table class="table"><thead><tr><th>ID</th><th>Nombre</th><th>UbicaciÃ³n</th><th>Estado del circuito</th><th></th></tr></thead><tbody>
+@foreach (var branch in Model)
+{
+    <tr data-agency-id="@branch.SucursalId" class="@(circuits[branch.SucursalId] ? "text-secondary agency-disabled" : null)"><td>@branch.SucursalId</td><td>@branch.Nombre</td><td>@branch.Provincia, @branch.Canton</td>
+    @if (circuits[branch.SucursalId]) { <td class="agency-status">Agency temporarily unavailable. Our system is optimizing connection. Retrying soon.</td><td><form asp-action="Circuito" method="post">@Html.AntiForgeryToken()<input type="hidden" name="sucursalId" value="@branch.SucursalId" /><input type="hidden" name="abrir" value="false" /><button class="btn btn-sm btn-success">Cerrar circuito</button></form></td> }
+    else { <td class="agency-status">CERRADO</td><td><form asp-action="Circuito" method="post">@Html.AntiForgeryToken()<input type="hidden" name="sucursalId" value="@branch.SucursalId" /><input type="hidden" name="abrir" value="true" /><button class="btn btn-sm btn-warning">Abrir circuito</button></form></td> }</tr>
+}
+</tbody></table>
+

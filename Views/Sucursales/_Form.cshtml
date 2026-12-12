@@ -1,0 +1,12 @@
+﻿@model MiPulperiaDeBarrio.Models.Sucursal
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row g-3">
+    <div class="col-md-8"><label asp-for="Nombre" class="form-label"></label><input asp-for="Nombre" class="form-control" /><span asp-validation-for="Nombre" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="Correo" class="form-label"></label><input asp-for="Correo" class="form-control" /><span asp-validation-for="Correo" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="Provincia" class="form-label"></label><input asp-for="Provincia" class="form-control" /><span asp-validation-for="Provincia" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="Canton" class="form-label"></label><input asp-for="Canton" class="form-control" /><span asp-validation-for="Canton" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="Distrito" class="form-label"></label><input asp-for="Distrito" class="form-control" /><span asp-validation-for="Distrito" class="text-danger"></span></div>
+    <div class="col-md-8"><label asp-for="Direccion" class="form-label"></label><input asp-for="Direccion" class="form-control" /><span asp-validation-for="Direccion" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="Telefono" class="form-label"></label><input asp-for="Telefono" class="form-control" /><span asp-validation-for="Telefono" class="text-danger"></span></div>
+    <div class="col-12"><div class="form-check"><input asp-for="Activa" class="form-check-input" /><label asp-for="Activa" class="form-check-label"></label></div></div>
+</div>

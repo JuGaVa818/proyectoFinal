@@ -1,0 +1,59 @@
+﻿@model MiPulperiaDeBarrio.Models.Producto
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row g-3">
+    <div class="col-md-4">
+        <label asp-for="Codigo" class="form-label"></label>
+        <input asp-for="Codigo" class="form-control" />
+        <span asp-validation-for="Codigo" class="text-danger"></span>
+    </div>
+    <div class="col-md-8">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Categoria" class="form-label"></label>
+        <input asp-for="Categoria" class="form-control" />
+        <span asp-validation-for="Categoria" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Precio" class="form-label"></label>
+        <input asp-for="Precio" class="form-control" type="number" step="0.01" min="0.01" />
+        <span asp-validation-for="Precio" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Descripcion" class="form-label"></label>
+        <textarea asp-for="Descripcion" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="MaxReservaUnidades" class="form-label"></label>
+        <input asp-for="MaxReservaUnidades" class="form-control" min="1" />
+        <span asp-validation-for="MaxReservaUnidades" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="MaxReservaHoras" class="form-label"></label>
+        <input asp-for="MaxReservaHoras" class="form-control" min="1" />
+        <span asp-validation-for="MaxReservaHoras" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ExistenciaMinima" class="form-label"></label>
+        <input asp-for="ExistenciaMinima" class="form-control" min="0" />
+        <span asp-validation-for="ExistenciaMinima" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Atributos" class="form-label"></label>
+        <textarea asp-for="Atributos" class="form-control font-monospace" rows="5"
+                  aria-describedby="atributos-json-help atributos-json-error"></textarea>
+        <div id="atributos-json-help" class="form-text">Use un objeto JSON, por ejemplo: {"talla":"37","color":"Negro"}.</div>
+        <span asp-validation-for="Atributos" class="text-danger"></span>
+        <div id="atributos-json-error" class="text-danger"></div>
+    </div>
+    <div class="col-12">
+        <div class="form-check">
+            <input asp-for="Activo" class="form-check-input" />
+            <label asp-for="Activo" class="form-check-label"></label>
+        </div>
+    </div>
+</div>
+

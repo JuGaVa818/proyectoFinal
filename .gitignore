@@ -1,0 +1,13 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+.runtime-data/
+Microsoft/
+*.user
+*.suo
+*.swp
+*.sln.iml
+appsettings.*.json
+!appsettings.Development.json
+connection-string.txt

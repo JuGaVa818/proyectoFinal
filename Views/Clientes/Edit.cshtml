@@ -1,0 +1,13 @@
+@model MiPulperiaDeBarrio.Models.Cliente
+@{
+    ViewData["Title"] = "Editar cliente";
+}
+<h1>Editar cliente</h1>
+<form asp-action="Edit" asp-route-id="@Model.ClienteId" method="post" class="form-panel">
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
