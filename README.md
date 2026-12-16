@@ -99,11 +99,11 @@ inicializada con `Database\schema.sql`.
 Esas suites corresponden al esquema normalizado `pulperia`; no se ejecutan
 contra el esquema preexistente `user_03`.
 
-Aplicacion web desarrollada con ASP.NET Core MVC 8.
+Aplicacion web desarrollada con ASP.NET Core MVC 10.
 
 ## Requisitos
 
-- .NET SDK 8
+- .NET SDK 10
 - PostgreSQL
 
 ## Ejecucion
